@@ -1,0 +1,18 @@
+# Raccourcis et anciennes adresses probables (301 permanentes).
+# La redirection www -> domaine nu se règle dans Cloudflare (voir README).
+/prestations   /contact        301
+/services      /contact        301
+/tarifs        /contact        301
+/about         /a-propos       301
+/apropos       /a-propos       301
+/gallery       /galerie        301
+/portfolio     /galerie        301
+/event         /evenementiel   301
+/events        /evenementiel   301
+/evenement     /evenementiel   301
+/evenements    /evenementiel   301
+/pro           /corporate      301
+/professionnel /corporate      301
+/entreprise    /corporate      301
+/travel        /voyage         301
+/portraits     /portrait       301
