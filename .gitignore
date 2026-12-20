@@ -1,0 +1,31 @@
+# Dépendances et build
+node_modules/
+dist/
+.astro/
+# Cache Astro : seules les variantes d'images sont versionnées (voir README)
+.cache/*
+!.cache/assets/
+
+# Originaux pleine définition (avec EXIF/GPS) : jamais publiés.
+# Seules les versions préparées de photos/ sont versionnées.
+img/
+
+# Anciens fichiers et maquettes de travail
+old/
+maquettes/
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
+npm-debug.log*
+
+# Secrets
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
