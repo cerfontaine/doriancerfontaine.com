@@ -1,0 +1,52 @@
+[
+  {
+    "folder": "portrait",
+    "slug": "portrait",
+    "label": "Portrait",
+    "tagline": "Visages, néons, lumière du jour",
+    "intro": "Ce que je préfère photographier : les gens. Un regard en coin, un fou rire, une main qui hésite. Parfois sous des néons, souvent à la lumière du jour, toujours au plus près.",
+    "seoTitle": "Photographe portrait à Liège",
+    "metaDescription": "Portraits par Dorian Cerfontaine, photographe à Liège : série Néon, portraits de métiers, de famille et en noir et blanc. Des visages, de la lumière, des histoires.",
+    "cover": "portrait-15"
+  },
+  {
+    "folder": "evenementiel",
+    "slug": "evenementiel",
+    "label": "Événementiel",
+    "tagline": "Mariages & soirées",
+    "intro": "Des mariages, des soirées, des fêtes qui finissent tard. Je me fais discret, je capte les regards, les éclats de rire et les secondes que personne n'a vu passer.",
+    "seoTitle": "Photographe mariage & événementiel à Liège",
+    "metaDescription": "Photos de mariage, de soirées et d'événements par Dorian Cerfontaine, photographe à Liège. Un reportage discret et vivant, de la cérémonie à la piste de danse.",
+    "cover": "evenementiel-8"
+  },
+  {
+    "folder": "corporate",
+    "slug": "corporate",
+    "label": "Corporate",
+    "tagline": "Équipes, commerces, métiers",
+    "intro": "Les entreprises, ce sont d'abord des gens. Portraits d'équipe, gestes du métier, lieux de travail : des images qui donnent envie de pousser la porte.",
+    "seoTitle": "Photographe corporate & entreprise à Liège",
+    "metaDescription": "Photographie corporate par Dorian Cerfontaine à Liège : portraits d'équipe, reportages en entreprise et en commerce, gestes du métier.",
+    "cover": "corporate-4"
+  },
+  {
+    "folder": "sport",
+    "slug": "sport",
+    "label": "Sport",
+    "tagline": "Judo, compétition",
+    "intro": "Au bord des tatamis, tout se joue en un centième. La concentration avant, l'impact pendant, le souffle après.",
+    "seoTitle": "Photographe de sport · Judo",
+    "metaDescription": "Photographie de sport par Dorian Cerfontaine : judo et compétition internationale, de la concentration à la projection.",
+    "cover": "sport-6"
+  },
+  {
+    "folder": "voyage",
+    "slug": "voyage",
+    "label": "Voyage",
+    "tagline": "Maroc, Nord, Italie, Belgique",
+    "intro": "Le désert marocain au coucher du soleil, des paysages du Nord en argentique, une nuit en Italie, un lac gelé en hiver. Les mêmes yeux, ailleurs.",
+    "seoTitle": "Photographie de voyage",
+    "metaDescription": "Photographies de voyage par Dorian Cerfontaine : désert et caravanes au Maroc, paysages du Nord en argentique, Italie et Belgique.",
+    "cover": "voyage-17"
+  }
+]

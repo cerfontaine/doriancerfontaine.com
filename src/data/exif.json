@@ -1,0 +1,874 @@
+{
+  "corporate-1": {
+    "camera": "Nikon Z 6II",
+    "lens": "85 mm ƒ/1.4E",
+    "focal": "85 mm",
+    "aperture": "ƒ/1.4",
+    "shutter": "1/125 s",
+    "iso": "ISO 125",
+    "date": "2024-10"
+  },
+  "corporate-2": {
+    "camera": "Nikon Z 6II",
+    "lens": "24-70 mm ƒ/2.8G",
+    "focal": "24 mm",
+    "aperture": "ƒ/4.5",
+    "shutter": "1/60 s",
+    "iso": "ISO 800",
+    "date": "2024-09"
+  },
+  "corporate-3": {
+    "camera": "Nikon Z 6II",
+    "lens": "24-70 mm ƒ/2.8G",
+    "focal": "24 mm",
+    "aperture": "ƒ/9",
+    "shutter": "1/60 s",
+    "iso": "ISO 1000",
+    "date": "2024-10"
+  },
+  "corporate-4": {
+    "camera": "Nikon Z 6II",
+    "lens": "24-70 mm ƒ/2.8G",
+    "focal": "34 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/160 s",
+    "iso": "ISO 100",
+    "date": "2024-10"
+  },
+  "corporate-5": {
+    "camera": "Nikon Z 6II",
+    "lens": "24-70 mm ƒ/2.8G",
+    "focal": "27 mm",
+    "aperture": "ƒ/7.1",
+    "shutter": "1/30 s",
+    "iso": "ISO 1000",
+    "date": "2024-10"
+  },
+  "corporate-6": {
+    "camera": "Nikon Z 6II",
+    "focal": "29 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/30 s",
+    "iso": "ISO 140",
+    "date": "2024-10"
+  },
+  "corporate-7": {
+    "camera": "Nikon Z 6II",
+    "lens": "24-70 mm ƒ/2.8G",
+    "focal": "24 mm",
+    "aperture": "ƒ/7.1",
+    "shutter": "1/25 s",
+    "iso": "ISO 200",
+    "date": "2024-10"
+  },
+  "corporate-8": {
+    "camera": "Nikon Z 6II",
+    "lens": "24-70 mm ƒ/2.8G",
+    "focal": "38 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/60 s",
+    "iso": "ISO 125",
+    "date": "2024-10"
+  },
+  "corporate-9": {
+    "camera": "Nikon Z 6II",
+    "focal": "40 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/50 s",
+    "iso": "ISO 125",
+    "date": "2024-10"
+  },
+  "corporate-10": {
+    "camera": "Nikon Z 6II",
+    "lens": "85 mm ƒ/1.4E",
+    "focal": "85 mm",
+    "aperture": "ƒ/1.4",
+    "shutter": "1/100 s",
+    "iso": "ISO 360",
+    "date": "2024-09"
+  },
+  "corporate-11": {
+    "camera": "Nikon D3",
+    "lens": "85 mm ƒ/1.4",
+    "focal": "85 mm",
+    "aperture": "ƒ/1.4",
+    "shutter": "1/125 s",
+    "iso": "ISO 400",
+    "date": "2023-01"
+  },
+  "corporate-12": {
+    "camera": "Nikon D3",
+    "lens": "85 mm ƒ/1.4",
+    "focal": "85 mm",
+    "aperture": "ƒ/1.4",
+    "shutter": "1/400 s",
+    "iso": "ISO 640",
+    "date": "2023-01"
+  },
+  "corporate-13": {
+    "camera": "Nikon D3",
+    "lens": "85 mm ƒ/1.4",
+    "focal": "85 mm",
+    "aperture": "ƒ/1.4",
+    "shutter": "1/400 s",
+    "iso": "ISO 500",
+    "date": "2023-01"
+  },
+  "corporate-14": {
+    "camera": "Nikon Z 6II",
+    "lens": "85 mm ƒ/1.4E",
+    "focal": "85 mm",
+    "aperture": "ƒ/1.4",
+    "shutter": "1/100 s",
+    "iso": "ISO 140",
+    "date": "2024-09"
+  },
+  "corporate-15": {
+    "camera": "Nikon Z 6II",
+    "lens": "85 mm ƒ/1.4E",
+    "focal": "85 mm",
+    "aperture": "ƒ/1.4",
+    "shutter": "1/160 s",
+    "iso": "ISO 100",
+    "date": "2024-10"
+  },
+  "corporate-16": {
+    "camera": "Nikon Z 6II",
+    "lens": "85 mm ƒ/1.4E",
+    "focal": "85 mm",
+    "aperture": "ƒ/1.4",
+    "shutter": "1/125 s",
+    "iso": "ISO 100",
+    "date": "2024-10"
+  },
+  "corporate-17": {
+    "camera": "Nikon Z 6II",
+    "focal": "85 mm",
+    "aperture": "ƒ/1.4",
+    "shutter": "1/160 s",
+    "iso": "ISO 100",
+    "date": "2024-10"
+  },
+  "corporate-18": {
+    "camera": "Nikon Z 6II",
+    "lens": "85 mm ƒ/1.4E",
+    "focal": "85 mm",
+    "aperture": "ƒ/1.4",
+    "shutter": "1/100 s",
+    "iso": "ISO 125",
+    "date": "2024-10"
+  },
+  "corporate-19": {
+    "camera": "Nikon Z 6II",
+    "lens": "85 mm ƒ/1.4E",
+    "focal": "85 mm",
+    "aperture": "ƒ/1.4",
+    "shutter": "1/160 s",
+    "iso": "ISO 125",
+    "date": "2024-10"
+  },
+  "corporate-20": {
+    "camera": "Nikon Z 6II",
+    "lens": "85 mm ƒ/1.4E",
+    "focal": "85 mm",
+    "aperture": "ƒ/1.4",
+    "shutter": "1/160 s",
+    "iso": "ISO 125",
+    "date": "2024-10"
+  },
+  "corporate-21": {
+    "camera": "Nikon Z 6II",
+    "lens": "85 mm ƒ/1.4E",
+    "focal": "85 mm",
+    "aperture": "ƒ/1.4",
+    "shutter": "1/200 s",
+    "iso": "ISO 125",
+    "date": "2024-10"
+  },
+  "evenementiel-1": {
+    "camera": "Nikon D3",
+    "lens": "70-200 mm ƒ/2.8",
+    "focal": "70 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/1250 s",
+    "iso": "ISO 100",
+    "date": "2023-09"
+  },
+  "evenementiel-2": {
+    "camera": "Nikon D3",
+    "lens": "70-200 mm ƒ/2.8",
+    "focal": "70 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/1250 s",
+    "iso": "ISO 100",
+    "date": "2023-09"
+  },
+  "evenementiel-3": {
+    "camera": "Nikon D3",
+    "lens": "70-200 mm ƒ/2.8",
+    "focal": "70 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/640 s",
+    "iso": "ISO 100",
+    "date": "2023-09"
+  },
+  "evenementiel-4": {
+    "camera": "Nikon D3",
+    "lens": "70-200 mm ƒ/2.8",
+    "focal": "120 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/400 s",
+    "iso": "ISO 100",
+    "date": "2023-09"
+  },
+  "evenementiel-5": {
+    "camera": "Nikon D3",
+    "lens": "70-200 mm ƒ/2.8",
+    "focal": "150 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/400 s",
+    "iso": "ISO 100",
+    "date": "2023-09"
+  },
+  "evenementiel-6": {
+    "camera": "Nikon D3",
+    "lens": "70-200 mm ƒ/2.8",
+    "focal": "195 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/250 s",
+    "iso": "ISO 100",
+    "date": "2023-09"
+  },
+  "evenementiel-7": {
+    "camera": "Nikon D3",
+    "lens": "70-200 mm ƒ/2.8",
+    "focal": "170 mm",
+    "aperture": "ƒ/6.3",
+    "shutter": "1/160 s",
+    "iso": "ISO 100",
+    "date": "2023-09"
+  },
+  "evenementiel-8": {
+    "camera": "Nikon D3",
+    "lens": "70-200 mm ƒ/2.8",
+    "focal": "110 mm",
+    "aperture": "ƒ/5",
+    "shutter": "1/100 s",
+    "iso": "ISO 100",
+    "date": "2023-09"
+  },
+  "evenementiel-9": {
+    "camera": "Nikon D3",
+    "lens": "70-200 mm ƒ/2.8",
+    "focal": "200 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/1600 s",
+    "iso": "ISO 100",
+    "date": "2023-09"
+  },
+  "evenementiel-10": {
+    "camera": "Nikon Z 6II",
+    "lens": "24-70 mm ƒ/2.8G",
+    "focal": "24 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/13 s",
+    "iso": "ISO 1000",
+    "date": "2025-01"
+  },
+  "evenementiel-11": {
+    "camera": "Nikon D3",
+    "lens": "70-200 mm ƒ/2.8",
+    "focal": "70 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/250 s",
+    "iso": "ISO 200",
+    "date": "2023-09"
+  },
+  "evenementiel-12": {
+    "camera": "Nikon D3",
+    "lens": "28 mm ƒ/2.8",
+    "focal": "28 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/200 s",
+    "iso": "ISO 200",
+    "date": "2023-09"
+  },
+  "evenementiel-13": {
+    "camera": "Nikon D3",
+    "lens": "70-200 mm ƒ/2.8",
+    "focal": "70 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/60 s",
+    "iso": "ISO 1600",
+    "date": "2023-09"
+  },
+  "evenementiel-14": {
+    "camera": "Nikon D3",
+    "lens": "70-200 mm ƒ/2.8",
+    "focal": "95 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/50 s",
+    "iso": "ISO 1600",
+    "date": "2023-09"
+  },
+  "evenementiel-15": {
+    "camera": "Nikon D3",
+    "lens": "70-200 mm ƒ/2.8",
+    "focal": "70 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/1250 s",
+    "iso": "ISO 100",
+    "date": "2023-09"
+  },
+  "evenementiel-16": {
+    "camera": "Nikon D7200",
+    "lens": "35 mm ƒ/1.8",
+    "focal": "35 mm",
+    "aperture": "ƒ/1.8",
+    "shutter": "1/60 s",
+    "iso": "ISO 200",
+    "date": "2023-09"
+  },
+  "evenementiel-17": {
+    "camera": "Nikon D7200",
+    "lens": "35 mm ƒ/1.8",
+    "focal": "35 mm",
+    "aperture": "ƒ/1.8",
+    "shutter": "1/80 s",
+    "iso": "ISO 640",
+    "date": "2023-09"
+  },
+  "evenementiel-18": {
+    "camera": "Nikon D7200",
+    "lens": "35 mm ƒ/1.8",
+    "focal": "35 mm",
+    "aperture": "ƒ/1.8",
+    "shutter": "1/60 s",
+    "iso": "ISO 500",
+    "date": "2023-09"
+  },
+  "evenementiel-19": {
+    "camera": "Nikon D7200",
+    "lens": "35 mm ƒ/1.8",
+    "focal": "35 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/60 s",
+    "iso": "ISO 6400",
+    "date": "2023-09"
+  },
+  "evenementiel-20": {
+    "camera": "Nikon D7200",
+    "lens": "35 mm ƒ/1.8",
+    "focal": "35 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/60 s",
+    "iso": "ISO 3600",
+    "date": "2023-09"
+  },
+  "evenementiel-21": {
+    "camera": "Nikon D7200",
+    "lens": "35 mm ƒ/1.8",
+    "focal": "35 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/60 s",
+    "iso": "ISO 4500",
+    "date": "2023-09"
+  },
+  "evenementiel-22": {
+    "camera": "Nikon D7200",
+    "lens": "35 mm ƒ/1.8",
+    "focal": "35 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/80 s",
+    "iso": "ISO 6400",
+    "date": "2023-09"
+  },
+  "evenementiel-23": {
+    "camera": "Nikon Z 6II",
+    "lens": "24-70 mm ƒ/2.8G",
+    "focal": "24 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/50 s",
+    "iso": "ISO 1000",
+    "date": "2025-01"
+  },
+  "evenementiel-25": {
+    "camera": "Nikon D3",
+    "lens": "28 mm ƒ/2.8",
+    "focal": "28 mm",
+    "aperture": "ƒ/4",
+    "shutter": "1/100 s",
+    "iso": "ISO 1600",
+    "date": "2024-01"
+  },
+  "evenementiel-26": {
+    "camera": "Nikon D3",
+    "lens": "28 mm ƒ/2.8",
+    "focal": "28 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/250 s",
+    "iso": "ISO 1600",
+    "date": "2024-01"
+  },
+  "evenementiel-27": {
+    "camera": "Nikon Z 6II",
+    "lens": "24-70 mm ƒ/2.8G",
+    "focal": "24 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/125 s",
+    "iso": "ISO 1000",
+    "date": "2025-01"
+  },
+  "evenementiel-28": {
+    "camera": "Nikon Z 6II",
+    "lens": "24-70 mm ƒ/2.8G",
+    "focal": "24 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/10 s",
+    "iso": "ISO 1000",
+    "date": "2025-01"
+  },
+  "portrait-1": {
+    "date": "2025-07"
+  },
+  "portrait-2": {
+    "camera": "Nikon D7200",
+    "lens": "17-50 mm ƒ/2.8",
+    "focal": "17 mm",
+    "aperture": "ƒ/3.2",
+    "shutter": "1/2500 s",
+    "iso": "ISO 800",
+    "date": "2020-10"
+  },
+  "portrait-3": {
+    "camera": "Nikon D7200",
+    "lens": "35 mm ƒ/1.8",
+    "focal": "35 mm",
+    "aperture": "ƒ/1.8",
+    "shutter": "1/160 s",
+    "iso": "ISO 200",
+    "date": "2020-11"
+  },
+  "portrait-4": {
+    "camera": "Nikon D7200",
+    "lens": "85 mm ƒ/1.4",
+    "focal": "85 mm",
+    "aperture": "ƒ/1.4",
+    "shutter": "1/160 s",
+    "iso": "ISO 200",
+    "date": "2020-11"
+  },
+  "portrait-5": {
+    "camera": "Nikon D7200",
+    "lens": "85 mm ƒ/1.4",
+    "focal": "85 mm",
+    "aperture": "ƒ/1.4",
+    "shutter": "1/125 s",
+    "iso": "ISO 2500",
+    "date": "2020-11"
+  },
+  "portrait-6": {
+    "camera": "Nikon D7200",
+    "lens": "85 mm ƒ/1.4",
+    "focal": "85 mm",
+    "aperture": "ƒ/1.4",
+    "shutter": "1/640 s",
+    "iso": "ISO 100",
+    "date": "2020-11"
+  },
+  "portrait-7": {
+    "camera": "Nikon D3",
+    "lens": "85 mm ƒ/1.4",
+    "focal": "85 mm",
+    "aperture": "ƒ/1.8",
+    "shutter": "1/640 s",
+    "iso": "ISO 100",
+    "date": "2021-08"
+  },
+  "portrait-8": {
+    "camera": "Nikon D7200",
+    "lens": "85 mm ƒ/1.4",
+    "focal": "85 mm",
+    "aperture": "ƒ/1.4",
+    "shutter": "1/200 s",
+    "iso": "ISO 1000",
+    "date": "2020-12"
+  },
+  "portrait-9": {
+    "camera": "Nikon D3",
+    "lens": "85 mm ƒ/1.4",
+    "focal": "85 mm",
+    "aperture": "ƒ/1.4",
+    "shutter": "1/800 s",
+    "iso": "ISO 200",
+    "date": "2021-08"
+  },
+  "portrait-10": {
+    "camera": "Nikon D3",
+    "lens": "85 mm ƒ/1.4",
+    "focal": "85 mm",
+    "aperture": "ƒ/2.5",
+    "shutter": "1/4000 s",
+    "iso": "ISO 100",
+    "date": "2022-07"
+  },
+  "portrait-11": {
+    "camera": "Nikon D3",
+    "lens": "85 mm ƒ/1.4",
+    "focal": "85 mm",
+    "aperture": "ƒ/1.4",
+    "shutter": "1/80 s",
+    "iso": "ISO 1000",
+    "date": "2022-07"
+  },
+  "portrait-12": {
+    "camera": "Nikon D3",
+    "lens": "28 mm ƒ/2.8",
+    "focal": "28 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/200 s",
+    "iso": "ISO 800",
+    "date": "2023-07"
+  },
+  "portrait-13": {
+    "film": true
+  },
+  "portrait-14": {
+    "camera": "Nikon D7200",
+    "lens": "35 mm ƒ/1.8",
+    "focal": "35 mm",
+    "aperture": "ƒ/1.8",
+    "shutter": "1/60 s",
+    "iso": "ISO 200",
+    "date": "2023-09"
+  },
+  "portrait-16": {
+    "date": "2025-07"
+  },
+  "portrait-17": {
+    "date": "2025-07"
+  },
+  "portrait-18": {
+    "date": "2025-07"
+  },
+  "portrait-19": {
+    "date": "2025-07"
+  },
+  "sport-1": {
+    "camera": "Nikon D3",
+    "focal": "150 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/200 s",
+    "iso": "ISO 800",
+    "date": "2024-01"
+  },
+  "sport-2": {
+    "camera": "Nikon D3",
+    "lens": "70-200 mm ƒ/2.8",
+    "focal": "105 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/200 s",
+    "iso": "ISO 640",
+    "date": "2024-01"
+  },
+  "sport-3": {
+    "camera": "Nikon D3",
+    "focal": "200 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/200 s",
+    "iso": "ISO 1800",
+    "date": "2024-01"
+  },
+  "sport-4": {
+    "camera": "Nikon D3",
+    "focal": "200 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/200 s",
+    "iso": "ISO 2200",
+    "date": "2024-01"
+  },
+  "sport-5": {
+    "camera": "Nikon D3",
+    "lens": "70-200 mm ƒ/2.8",
+    "focal": "200 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/200 s",
+    "iso": "ISO 3200",
+    "date": "2024-01"
+  },
+  "sport-6": {
+    "camera": "Nikon D3",
+    "lens": "70-200 mm ƒ/2.8",
+    "focal": "110 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/200 s",
+    "iso": "ISO 900",
+    "date": "2024-01"
+  },
+  "sport-7": {
+    "camera": "Nikon D3",
+    "lens": "70-200 mm ƒ/2.8",
+    "focal": "82 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/200 s",
+    "iso": "ISO 450",
+    "date": "2024-01"
+  },
+  "sport-8": {
+    "camera": "Nikon D3",
+    "lens": "70-200 mm ƒ/2.8",
+    "focal": "112 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/200 s",
+    "iso": "ISO 1250",
+    "date": "2024-01"
+  },
+  "sport-9": {
+    "camera": "Nikon D7200",
+    "focal": "70 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/250 s",
+    "iso": "ISO 1600",
+    "date": "2024-01"
+  },
+  "voyage-1": {
+    "camera": "Fujifilm X100",
+    "focal": "23 mm",
+    "aperture": "ƒ/3.2",
+    "shutter": "1/950 s",
+    "iso": "ISO 200",
+    "date": "2024-09"
+  },
+  "voyage-2": {
+    "camera": "Fujifilm X100",
+    "focal": "23 mm",
+    "aperture": "ƒ/2",
+    "shutter": "1/1000 s",
+    "iso": "ISO 200",
+    "date": "2024-09"
+  },
+  "voyage-3": {
+    "camera": "Fujifilm X100",
+    "focal": "23 mm",
+    "aperture": "ƒ/2",
+    "shutter": "1/2000 s",
+    "iso": "ISO 200",
+    "date": "2024-09"
+  },
+  "voyage-4": {
+    "camera": "Fujifilm X100",
+    "focal": "23 mm",
+    "aperture": "ƒ/5.6",
+    "shutter": "1/240 s",
+    "iso": "ISO 200",
+    "date": "2024-09"
+  },
+  "voyage-5": {
+    "camera": "Fujifilm X100",
+    "focal": "23 mm",
+    "aperture": "ƒ/8",
+    "shutter": "1/400 s",
+    "iso": "ISO 200",
+    "date": "2024-09"
+  },
+  "voyage-6": {
+    "camera": "Fujifilm X100",
+    "focal": "23 mm",
+    "aperture": "ƒ/2",
+    "shutter": "1/500 s",
+    "iso": "ISO 200",
+    "date": "2024-09"
+  },
+  "voyage-7": {
+    "camera": "Fujifilm X100",
+    "focal": "23 mm",
+    "aperture": "ƒ/5.6",
+    "shutter": "1/2400 s",
+    "iso": "ISO 200",
+    "date": "2024-09"
+  },
+  "voyage-8": {
+    "camera": "Fujifilm X100",
+    "focal": "23 mm",
+    "aperture": "ƒ/5.6",
+    "shutter": "1/2000 s",
+    "iso": "ISO 200",
+    "date": "2024-09"
+  },
+  "voyage-9": {
+    "camera": "Nikon D3",
+    "lens": "85 mm ƒ/1.4",
+    "focal": "85 mm",
+    "aperture": "ƒ/5",
+    "shutter": "1/1000 s",
+    "iso": "ISO 100",
+    "date": "2022-01"
+  },
+  "voyage-10": {
+    "camera": "Nikon D3",
+    "lens": "85 mm ƒ/1.4",
+    "focal": "85 mm",
+    "aperture": "ƒ/1.4",
+    "shutter": "1/6400 s",
+    "iso": "ISO 100",
+    "date": "2022-08"
+  },
+  "voyage-11": {
+    "camera": "Nikon D3",
+    "lens": "85 mm ƒ/1.4",
+    "focal": "85 mm",
+    "aperture": "ƒ/1.8",
+    "shutter": "1/5000 s",
+    "iso": "ISO 100",
+    "date": "2022-08"
+  },
+  "voyage-12": {
+    "camera": "Nikon D3",
+    "lens": "85 mm ƒ/1.4",
+    "focal": "85 mm",
+    "aperture": "ƒ/1.4",
+    "shutter": "1/8000 s",
+    "iso": "ISO 100",
+    "date": "2023-07"
+  },
+  "voyage-13": {
+    "camera": "Nikon D3",
+    "lens": "28 mm ƒ/2.8",
+    "focal": "28 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/320 s",
+    "iso": "ISO 100",
+    "date": "2023-07"
+  },
+  "voyage-14": {
+    "camera": "Canon EOS 70D",
+    "lens": "EF 17-40 mm ƒ/4L USM",
+    "focal": "17 mm",
+    "aperture": "ƒ/4",
+    "shutter": "1/800 s",
+    "iso": "ISO 200",
+    "date": "2024-09"
+  },
+  "voyage-15": {
+    "camera": "Canon EOS 70D",
+    "lens": "EF 17-40 mm ƒ/4L USM",
+    "focal": "39 mm",
+    "aperture": "ƒ/4",
+    "shutter": "1/2500 s",
+    "iso": "ISO 200",
+    "date": "2024-09"
+  },
+  "voyage-16": {
+    "camera": "Canon EOS 70D",
+    "lens": "EF 17-40 mm ƒ/4L USM",
+    "focal": "40 mm",
+    "aperture": "ƒ/4",
+    "shutter": "1/8000 s",
+    "iso": "ISO 200",
+    "date": "2024-09"
+  },
+  "voyage-17": {
+    "camera": "Canon EOS 70D",
+    "lens": "EF 17-40 mm ƒ/4L USM",
+    "focal": "40 mm",
+    "aperture": "ƒ/4",
+    "shutter": "1/3200 s",
+    "iso": "ISO 200",
+    "date": "2024-09"
+  },
+  "voyage-18": {
+    "film": true,
+    "date": "2022-09"
+  },
+  "voyage-19": {
+    "film": true,
+    "date": "2022-09"
+  },
+  "voyage-20": {
+    "film": true
+  },
+  "voyage-21": {
+    "camera": "Nikon D7200",
+    "lens": "17-50 mm ƒ/2.8",
+    "focal": "17 mm",
+    "aperture": "ƒ/7.1",
+    "shutter": "1/1000 s",
+    "iso": "ISO 3200",
+    "date": "2022-01"
+  },
+  "voyage-22": {
+    "camera": "Nikon D7200",
+    "lens": "17-50 mm ƒ/2.8",
+    "focal": "17 mm",
+    "aperture": "ƒ/7.1",
+    "shutter": "1/320 s",
+    "iso": "ISO 100",
+    "date": "2021-01"
+  },
+  "voyage-23": {
+    "camera": "Nikon D7200",
+    "lens": "17-50 mm ƒ/2.8",
+    "focal": "27 mm",
+    "aperture": "ƒ/5.6",
+    "shutter": "4 s",
+    "iso": "ISO 100",
+    "date": "2021-01"
+  },
+  "voyage-24": {
+    "camera": "Fujifilm X100",
+    "focal": "23 mm",
+    "aperture": "ƒ/2",
+    "shutter": "1/1000 s",
+    "iso": "ISO 200",
+    "date": "2023-11"
+  },
+  "voyage-25": {
+    "camera": "Fujifilm X100",
+    "focal": "23 mm",
+    "aperture": "ƒ/2",
+    "shutter": "1/400 s",
+    "iso": "ISO 200",
+    "date": "2023-11"
+  },
+  "voyage-26": {
+    "camera": "Fujifilm X100",
+    "focal": "23 mm",
+    "aperture": "ƒ/2",
+    "shutter": "1/125 s",
+    "iso": "ISO 250",
+    "date": "2024-02"
+  },
+  "voyage-27": {
+    "camera": "Fujifilm X100",
+    "focal": "23 mm",
+    "aperture": "ƒ/2",
+    "shutter": "1/60 s",
+    "iso": "ISO 640",
+    "date": "2024-02"
+  },
+  "voyage-28": {
+    "camera": "Fujifilm X100",
+    "focal": "23 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/1250 s",
+    "iso": "ISO 200",
+    "date": "2024-09"
+  },
+  "voyage-29": {
+    "camera": "Fujifilm X100",
+    "focal": "23 mm",
+    "aperture": "ƒ/2.8",
+    "shutter": "1/1250 s",
+    "iso": "ISO 200",
+    "date": "2024-09"
+  },
+  "voyage-30": {
+    "camera": "Nikon D7200",
+    "lens": "17-50 mm ƒ/2.8",
+    "focal": "29 mm",
+    "aperture": "ƒ/14",
+    "shutter": "13 s",
+    "iso": "ISO 100",
+    "date": "2021-01"
+  }
+}

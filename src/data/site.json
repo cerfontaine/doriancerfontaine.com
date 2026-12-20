@@ -1,0 +1,38 @@
+{
+  "_lisez-moi": "Réglages éditoriaux de l'accueil. hero = photo d'ouverture ; neon = ordre de la séquence Néon ; selection = photos mises en avant sur l'accueil, dans l'ordre (identifiants dossier-numéro).",
+  "hero": "portrait-15",
+  "neon": [
+    "portrait-19",
+    "portrait-1",
+    "portrait-16",
+    "portrait-18",
+    "portrait-17",
+    "portrait-15"
+  ],
+  "selection": [
+    "portrait-11",
+    "evenementiel-8",
+    "sport-6",
+    "portrait-9",
+    "voyage-17",
+    "corporate-4",
+    "evenementiel-16",
+    "portrait-12",
+    "voyage-9",
+    "portrait-5",
+    "sport-3",
+    "evenementiel-14",
+    "voyage-27",
+    "portrait-8",
+    "corporate-9",
+    "portrait-13",
+    "voyage-6",
+    "evenementiel-5",
+    "sport-7",
+    "voyage-4",
+    "corporate-11",
+    "voyage-18",
+    "evenementiel-27",
+    "voyage-22"
+  ]
+}
