@@ -1,0 +1,92 @@
+---
+import '../styles/global.css';
+import archivoFont from '../assets/fonts/archivo.woff2?url';
+import monoFont from '../assets/fonts/geist-mono.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { t } from '../i18n/fr';
+import { getPhoto, site as siteData } from '../lib/photos';
+import { ogImage } from '../lib/images';
+import { personLd } from '../lib/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Chemin canonique, ex. « /sport ». */
+  path: string;
+  /** Photo de partage (identifiant), sinon la photo d'ouverture. */
+  ogPhoto?: string;
+  jsonLd?: Record<string, unknown>[];
+  current?: 'home' | 'gallery' | 'about' | 'contact' | 'none';
+  footer?: boolean;
+  noindex?: boolean;
+}
+
+const { title, description, path, ogPhoto, jsonLd = [], current = 'none', footer = true, noindex = false } = Astro.props;
+const siteUrl = Astro.site!;
+const canonical = new URL(path === '/' ? '/' : path.replace(/\/$/, ''), siteUrl).href;
+const shareSource = (ogPhoto && getPhoto(ogPhoto)) || siteData.hero;
+const ogUrl = await ogImage(shareSource, siteUrl);
+const ld = [personLd(siteUrl), ...jsonLd];
+const speculation = {
+  prerender: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/_astro/*' } }] }, eagerness: 'moderate' }],
+};
+---
+<!doctype html>
+<html lang={t.lang} class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta name="author" content={t.site.name} />
+  <meta name="theme-color" content="#0a0a09" />
+  <meta name="color-scheme" content="dark" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={t.site.name} />
+  <meta property="og:locale" content={t.locale} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={shareSource.alt} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogUrl} />
+  <meta name="twitter:image:alt" content={shareSource.alt} />
+
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="sitemap" href="/sitemap.xml" />
+
+  <link rel="preload" href={archivoFont} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={monoFont} as="font" type="font/woff2" crossorigin />
+
+  <!-- JS actif + intro une seule fois par session (jamais si mouvement réduit) -->
+  <script is:inline>(function(d){d.classList.replace('no-js','js');try{if(!sessionStorage.getItem('dc-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.prerendering){d.classList.add('is-intro');sessionStorage.setItem('dc-intro','1')}}catch(e){}})(document.documentElement)</script>
+  <script type="speculationrules" is:inline set:html={JSON.stringify(speculation)} />
+  {ld.map(item => <script type="application/ld+json" is:inline set:html={JSON.stringify(item).replace(/</g, '\\u003c')} />)}
+</head>
+<body>
+  <a class="skip mono" href="#main">{t.a11y.skip}</a>
+  <div class="intro" aria-hidden="true">
+    <div class="intro-bar t"></div><div class="intro-bar b"></div>
+    <div class="intro-slate mono"><span>{t.site.name}</span><span class="intro-tc">00:00:00:</span><span>{t.home.heroTop[0]}</span></div>
+  </div>
+  <Header current={current} />
+  <main id="main"><slot /></main>
+  {footer && <Footer />}
+  <div class="cursor mono" aria-hidden="true"><div class="cursor-dot">Voir</div></div>
+  <div class="tc mono" aria-hidden="true">TC 00:00:00:00</div>
+  <slot name="end" />
+  <script>import '../scripts/main';</script>
+</body>
+</html>

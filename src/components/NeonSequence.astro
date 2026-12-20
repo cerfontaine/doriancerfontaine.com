@@ -1,0 +1,46 @@
+---
+/**
+ * Séquence « Néon » : les plans défilent un par un dans un cadre 2.39 fixe,
+ * pilotés par le scroll (scripts/neon.ts). Sans JS ou avec le mouvement
+ * réduit, ils s'affichent simplement les uns sous les autres.
+ */
+import type { Photo } from '../lib/photos';
+import { placeholderCss, exifLine, formatMonth } from '../lib/photos';
+import { hdSources, WIDE_WIDTHS } from '../lib/images';
+import Picture from './Picture.astro';
+import { t } from '../i18n/fr';
+
+interface Props { photos: Photo[] }
+const { photos } = Astro.props;
+const items = await Promise.all(photos.map(async p => ({
+  p, hd: (await hdSources(p)).src, style: `--r:${p.ratio.toFixed(4)};${await placeholderCss(p)}`,
+})));
+const year = formatMonth(photos.find(p => p.exif?.date)?.exif?.date).split(' ').pop();
+---
+<section class="sec neon" id="neon" aria-labelledby="neon-title">
+  <div class="grid12 neon-head">
+    <p class="lbl mono">{t.home.neonLabel}</p>
+    <h2 class="neon-title disp" id="neon-title">{t.home.neonTitle}</h2>
+    <p class="neon-text">{t.home.neonText}</p>
+    <p class="mono">Série · {year} · {photos.length} plans · 2.39 : 1</p>
+  </div>
+  <div class="neon-track" style={`--n:${photos.length}`} data-neon>
+    <div class="neon-stick">
+      <div class="neon-bar" aria-hidden="true"><i></i></div>
+      <div class="neon-list">
+        {items.map(({ p, hd, style }, i) => (
+          <figure class={`neon-f${i === 0 ? ' on' : ''}`} style={style} data-exif={exifLine(p.exif, t.lightbox.film)}>
+            <a class="g-link" href={hd} data-id={p.id} data-cursor aria-label={`${t.a11y.open} : ${p.alt}`}>
+              <Picture photo={p} sizes="(max-width: 760px) 100vw, 94vw" widths={WIDE_WIDTHS} fallback={1600} />
+            </a>
+          </figure>
+        ))}
+      </div>
+      <div class="neon-meta mono" aria-hidden="true">
+        <span>{t.gallery.plan} <b data-neon-i>1</b> / {photos.length}</span>
+        <span data-neon-tc>00:00:00:00</span>
+        <span>Néon · {year}</span>
+      </div>
+    </div>
+  </div>
+</section>

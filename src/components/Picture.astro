@@ -1,0 +1,30 @@
+---
+/**
+ * <picture> responsive : AVIF, puis WebP, puis JPEG.
+ * width/height explicites (aucun décalage de mise en page), lazy par défaut.
+ */
+import type { Photo } from '../lib/photos';
+import { sources, GRID_WIDTHS } from '../lib/images';
+
+interface Props {
+  photo: Photo;
+  sizes: string;
+  widths?: number[];
+  fallback?: number;
+  eager?: boolean;
+  priority?: boolean;
+  alt?: string;
+}
+const { photo, sizes, widths = GRID_WIDTHS, fallback = 800, eager = false, priority = false, alt = photo.alt } = Astro.props;
+const s = await sources(photo, widths, fallback);
+---
+<picture>
+  <source type="image/avif" srcset={s.avif} sizes={sizes} />
+  <source type="image/webp" srcset={s.webp} sizes={sizes} />
+  <img
+    src={s.src} srcset={s.jpg} sizes={sizes}
+    width={photo.width} height={photo.height} alt={alt}
+    loading={eager ? 'eager' : 'lazy'} decoding="async"
+    fetchpriority={priority ? 'high' : undefined}
+  />
+</picture>

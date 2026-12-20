@@ -1,0 +1,22 @@
+---
+/**
+ * Index des catégories en capitales condensées, façon générique de film.
+ * Chaque nom porte un view-transition-name : en changeant de page, le mot
+ * glisse vers le grand titre de la catégorie (sauf la catégorie courante,
+ * dont le nom est déjà porté par le titre).
+ */
+import { getCategories, getAllPhotos } from '../lib/photos';
+import { t } from '../i18n/fr';
+interface Props { current?: string; all?: boolean }
+const { current, all = true } = Astro.props;
+const cats = getCategories();
+const pad2 = (n: number) => String(n).padStart(2, '0');
+---
+<nav class="cats disp" aria-label="Catégories">
+  {all && <a class="cat" href="/galerie" aria-current={current === 'galerie' ? 'page' : undefined} style={current !== 'galerie' ? 'view-transition-name:cat-galerie' : undefined}>{t.nav.all}<sup>{pad2(getAllPhotos().length)}</sup></a>}
+  {cats.map(c => (
+    <a class="cat" href={`/${c.slug}`} aria-current={current === c.slug ? 'page' : undefined} style={current !== c.slug ? `view-transition-name:cat-${c.slug}` : undefined}>
+      {c.label}<sup>{pad2(c.photos.length)}</sup>
+    </a>
+  ))}
+</nav>

@@ -1,0 +1,17 @@
+---
+import GalleryPage from '../components/GalleryPage.astro';
+import { getCategories, interleaved } from '../lib/photos';
+import { t } from '../i18n/fr';
+const first = getCategories()[0];
+---
+<GalleryPage
+  slug="galerie"
+  heading={t.gallery.heading}
+  title={`${t.gallery.title} · ${t.site.name}`}
+  description={t.gallery.description}
+  tagline={getCategories().map(c => c.label).join(' · ')}
+  intro={t.gallery.intro}
+  photos={interleaved()}
+  ogPhoto="voyage-17"
+  next={{ href: `/${first.slug}`, label: first.label }}
+/>

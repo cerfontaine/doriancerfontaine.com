@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Gallery from '../components/Gallery.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { Picture } from 'astro:assets';
+import dorian from '../assets/dorian.jpg';
+import { t } from '../i18n/fr';
+import { fit } from '../lib/fit';
+import { getCategories, getPhotos, topCameras } from '../lib/photos';
+import { compose } from '../lib/compose';
+import { breadcrumbLd } from '../lib/seo';
+
+// Quelques visages pour finir la page : le portrait, c'est le cœur.
+const faces = getPhotos(['portrait-9', 'portrait-13', 'portrait-11', 'portrait-8', 'portrait-14']);
+const blocks = compose(faces, { target: 3.4, bands: false });
+const order = blocks.flatMap(b => (b.type === 'band' ? [b.photo] : b.units.flatMap(u => u.photos)));
+const siteUrl = Astro.site!;
+const c = t.about.credits;
+---
+<Base title={t.about.title} description={t.about.description} path="/a-propos" current="about"
+  jsonLd={[breadcrumbLd(siteUrl, [{ name: t.nav.home, path: '/' }, { name: t.about.heading, path: '/a-propos' }])]}>
+  <header class="page-head">
+    <div class="page-meta mono"><span>{t.home.aboutLabel}</span><span>{t.site.role} · {t.site.city}</span><span>{t.site.instagramHandle}</span></div>
+    <div class="fitbox"><h1 class="page-title disp" style={`--fs:${fit(t.about.heading)}`}>{t.about.heading}</h1></div>
+    <div class="grid12 about-hero" style="margin-top:clamp(30px,4vw,64px)">
+      <p class="lede">{t.about.lead}</p>
+    </div>
+  </header>
+
+  <section class="sec" style="padding-top:0" aria-label="Présentation">
+    <div class="grid12 about-body">
+      <figure class="credits-fig">
+        <div class="g-link reveal">
+          <Picture src={dorian} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(max-width: 760px) 78vw, 40vw" alt="Portrait de Dorian Cerfontaine" loading="eager" />
+        </div>
+      </figure>
+      <div class="text">
+        {t.about.body.map(p => <p>{p}</p>)}
+        <div class="credits" style="margin-top:50px">
+          <p class="lbl mono">{t.home.aboutLabel}</p>
+          <dl>
+            <dt class="mono">{c.photographer}</dt><dd>{t.site.name}</dd>
+            <dt class="mono">{c.based}</dt><dd>{t.site.city}, {t.site.country}</dd>
+            <dt class="mono">{c.obsession}</dt><dd>{c.obsessionValue}</dd>
+            <dt class="mono">{c.subjects}</dt><dd>{c.subjectsValue}</dd>
+            <dt class="mono">{c.gear}</dt><dd>{topCameras(4).join(', ')}</dd>
+            <dt class="mono">Séries</dt><dd>{getCategories().map(x => `${x.label} ${x.photos.length}`).join(' · ')}</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="Portraits">
+    <div class="grid12 sel-head">
+      <p class="lbl mono">Portrait</p>
+      <h2 class="disp">Des gens</h2>
+      <a class="more mono lnk" href="/portrait">Toute la série <span class="arr"></span></a>
+    </div>
+  </section>
+  <Gallery blocks={blocks} order={order} eager={0} label="Portraits" />
+
+  <section class="sec" aria-labelledby="cta">
+    <div class="grid12 contact-grid">
+      <p class="lede" id="cta">{t.about.ctaTitle} <em>{t.about.ctaText}</em></p>
+    </div>
+    <p style="margin-top:36px"><a class="more mono lnk" href="/contact">{t.nav.contact} <span class="arr"></span></a></p>
+  </section>
+
+  <Lightbox slot="end" photos={order} />
+</Base>

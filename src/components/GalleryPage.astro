@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import Gallery from './Gallery.astro';
+import Lightbox from './Lightbox.astro';
+import CategoryIndex from './CategoryIndex.astro';
+import type { Photo } from '../lib/photos';
+import { compose } from '../lib/compose';
+import { hdSources } from '../lib/images';
+import { galleryLd, breadcrumbLd } from '../lib/seo';
+import { t } from '../i18n/fr';
+import { fit } from '../lib/fit';
+
+interface Props {
+  slug: string;           // « galerie » ou slug de catégorie
+  heading: string;
+  title: string;
+  description: string;
+  tagline?: string;
+  intro?: string;
+  photos: Photo[];
+  ogPhoto?: string;
+  next: { href: string; label: string };
+}
+const { slug, heading, title, description, tagline, intro, photos, ogPhoto, next } = Astro.props;
+const path = `/${slug}`;
+const blocks = compose(photos);
+const order = blocks.flatMap(b => (b.type === 'band' ? [b.photo] : b.units.flatMap(u => u.photos)));
+const siteUrl = Astro.site!;
+const images = await Promise.all(order.map(async photo => ({ photo, url: new URL((await hdSources(photo)).src, siteUrl).href })));
+const jsonLd = [
+  galleryLd(siteUrl, { name: heading, description, path, images }),
+  breadcrumbLd(siteUrl, [
+    { name: t.nav.home, path: '/' },
+    ...(slug === 'galerie' ? [{ name: t.nav.gallery, path: '/galerie' }] : [{ name: t.nav.gallery, path: '/galerie' }, { name: heading, path }]),
+  ]),
+];
+// Nombre de vignettes de la première rangée (chargées immédiatement).
+const first = blocks[0];
+const eager = first ? (first.type === 'band' ? 1 : first.units.reduce((n, u) => n + u.photos.length, 0)) : 0;
+---
+<Base title={title} description={description} path={path} current="gallery" ogPhoto={ogPhoto} jsonLd={jsonLd}>
+  <header class="page-head">
+    <div class="page-meta mono">
+      <span>{t.nav.gallery}</span>
+      <span>{tagline}</span>
+      <span>{t.gallery.photos(photos.length)}</span>
+    </div>
+    <div class="fitbox">
+      <h1 class="page-title disp" style={`--fs:${fit(heading)};view-transition-name:cat-${slug}`}>{heading}</h1>
+    </div>
+    {intro && (
+      <div class="grid12 page-intro">
+        <p class="lbl mono">{String(photos.length).padStart(3, '0')} {t.gallery.plan.toLowerCase()}s</p>
+        <p class="lede">{intro}</p>
+      </div>
+    )}
+    <CategoryIndex current={slug} />
+  </header>
+
+  <Gallery blocks={blocks} order={order} eager={eager} label={heading} />
+
+  <a class="next-cat" href={next.href}>
+    <span class="mono"><span>{t.gallery.next}</span><span>{next.label}</span></span>
+    <span class="disp">{next.label} <span class="arr"></span></span>
+  </a>
+
+  <Lightbox slot="end" photos={order} />
+</Base>

@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Picture from '../components/Picture.astro';
+import { t } from '../i18n/fr';
+import { fit } from '../lib/fit';
+import { getPhoto, site } from '../lib/photos';
+import { WIDE_WIDTHS } from '../lib/images';
+const bg = getPhoto('portrait-16') ?? site.hero;
+const n = t.notFound;
+---
+<Base title={n.title} description={n.description} path="/404" footer={false} noindex>
+  <section class="nf">
+    <div class="nf-bg" aria-hidden="true"><Picture photo={bg} sizes="100vw" widths={WIDE_WIDTHS} fallback={1600} alt="" /></div>
+    <p class="mono mute">Erreur 404 · {t.gallery.plan} manquant</p>
+    <div class="fitbox"><h1 class="page-title disp" style={`--fs:${fit(n.heading)}`}>{n.heading}</h1></div>
+    <p class="lede" style="margin-top:24px;max-width:24ch">{n.text}</p>
+    <div class="nf-links mono">
+      <a class="more lnk" href="/">{n.back} <span class="arr"></span></a>
+      <a class="more lnk" href="/galerie">{n.gallery} <span class="arr"></span></a>
+    </div>
+  </section>
+</Base>

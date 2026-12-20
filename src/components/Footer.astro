@@ -1,0 +1,17 @@
+---
+import { t } from '../i18n/fr';
+import { fit } from '../lib/fit';
+const year = new Date().getFullYear();
+---
+<footer class="foot" id="contact">
+  <div class="foot-row mono mute"><span>{t.footer.end}</span><span>{t.footer.question}</span></div>
+  <div class="fitbox">
+    <a class="foot-big disp" href={`mailto:${t.site.email}`} style={`--fs:${fit(t.footer.write)}`}>{t.footer.write}</a>
+  </div>
+  <div class="foot-row mono">
+    <a class="lnk" href={`mailto:${t.site.email}`}>{t.site.email}</a>
+    <a class="lnk" href={t.site.instagram} rel="me noopener" target="_blank">Instagram</a>
+    <span class="mute">{t.site.city}, {t.site.country}</span>
+    <span class="mute">© {year} {t.site.name}</span>
+  </div>
+</footer>

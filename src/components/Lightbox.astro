@@ -1,0 +1,52 @@
+---
+/**
+ * Lightbox (<dialog> natif : focus piégé, Échap, fond inerte).
+ * Les données HD de chaque photo sont fournies en JSON inerte ; le script
+ * (scripts/lightbox.ts) ne télécharge une HD qu'à l'ouverture ou en préchargement ciblé.
+ */
+import type { Photo } from '../lib/photos';
+import { categoryOf, exifLine, formatMonth, placeholderColors } from '../lib/photos';
+import { hdSources } from '../lib/images';
+import { t } from '../i18n/fr';
+
+interface Props { photos: Photo[] }
+const { photos } = Astro.props;
+const seen = new Set<string>();
+const unique = photos.filter(p => !seen.has(p.id) && seen.add(p.id));
+const items = await Promise.all(unique.map(async p => {
+  const s = await hdSources(p);
+  const [, mid] = await placeholderColors(p);
+  return {
+    id: p.id, w: p.width, h: p.height, alt: p.alt,
+    cap: p.caption || '', cat: categoryOf(p).label, place: [p.place, formatMonth(p.exif?.date)].filter(Boolean).join(' · '),
+    exif: exifLine(p.exif, t.lightbox.film),
+    avif: s.avif, webp: s.webp, jpg: s.jpg, src: s.src, c: mid,
+  };
+}));
+const json = JSON.stringify(items).replace(/</g, '\\u003c');
+---
+<dialog class="lb" aria-label="Visionneuse" data-lb>
+  <div class="lb-bg"></div>
+  <div class="lb-stage" data-lb-stage>
+    <div class="lb-frame" data-lb-frame>
+      <div class="lb-zoom" data-lb-zoom>
+        <img class="lb-low" alt="" data-lb-low />
+        <img class="lb-hd" alt="" data-lb-hd />
+      </div>
+      <div class="lb-load" data-lb-load></div>
+    </div>
+  </div>
+  <button class="lb-nav lb-prev" type="button" aria-label={t.a11y.prev} data-lb-prev><span class="arr"></span></button>
+  <button class="lb-nav lb-next" type="button" aria-label={t.a11y.next} data-lb-next><span class="arr"></span></button>
+  <div class="lb-top mono">
+    <span class="lb-count" data-lb-count aria-live="polite"></span>
+    <span class="lb-title" data-lb-title></span>
+    <button class="lb-close mono" type="button" data-lb-close>{t.a11y.close} <span class="lb-x" aria-hidden="true"></span></button>
+  </div>
+  <div class="lb-bot mono">
+    <span class="lb-cap" data-lb-cap></span>
+    <span class="lb-place" data-lb-place></span>
+    <span class="lb-exif" data-lb-exif></span>
+  </div>
+</dialog>
+<script type="application/json" id="lb-data" set:html={json} is:inline></script>

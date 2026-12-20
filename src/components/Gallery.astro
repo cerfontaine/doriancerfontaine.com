@@ -1,0 +1,69 @@
+---
+/**
+ * Galerie justifiée. Reçoit les blocs calculés par lib/compose.ts.
+ * Chaque vignette est un lien vers la version HD (fonctionne sans JS) ;
+ * avec JS, le clic ouvre la lightbox et l'URL devient /page#identifiant.
+ */
+import type { Block } from '../lib/compose';
+import type { Photo } from '../lib/photos';
+import { rowSizes } from '../lib/compose';
+import { placeholderCss, categoryOf, exifLine, getCategories } from '../lib/photos';
+import { hdSources, WIDE_WIDTHS } from '../lib/images';
+import Picture from './Picture.astro';
+import { t } from '../i18n/fr';
+
+interface Props {
+  blocks: Block[];
+  order: Photo[];
+  /** Nombre de vignettes chargées immédiatement (au-dessus de la ligne de flottaison). */
+  eager?: number;
+  label?: string;
+}
+const { blocks, order, eager = 4, label = t.nav.gallery } = Astro.props;
+const pos = new Map(order.map((p, i) => [p.id, i]));
+const total = order.length;
+const pad3 = (n: number) => String(n).padStart(3, '0');
+const multiCat = new Set(order.map(p => p.category)).size > 1 || getCategories().length === 1;
+
+// Données pré-calculées par photo (HD pour le lien sans JS, couleurs de chargement).
+const info = new Map(await Promise.all(order.map(async p => [p.id, {
+  hd: (await hdSources(p)).src,
+  style: `--r:${p.ratio.toFixed(4)};${await placeholderCss(p)}`,
+}] as const)));
+
+let mobileP = 0;
+---
+<div class="gallery" data-gallery role="group" aria-label={label}>
+  {blocks.map(block => block.type === 'band' ? (
+    <figure class="g-band" id={block.photo.id} style={info.get(block.photo.id)!.style}>
+      <a class="g-link reveal" href={info.get(block.photo.id)!.hd} data-id={block.photo.id} data-cursor aria-label={`${t.a11y.open} : ${block.photo.alt}`}>
+        <Picture photo={block.photo} sizes="100vw" widths={WIDE_WIDTHS} fallback={1600} eager={pos.get(block.photo.id)! < eager} />
+      </a>
+      <figcaption class="band-cap mono">
+        <span><b>{t.gallery.plan} {pad3(pos.get(block.photo.id)! + 1)}</b> · {categoryOf(block.photo).label}{block.photo.place ? ` · ${block.photo.place}` : ''}{block.photo.caption ? ` · ${block.photo.caption}` : ''}</span>
+        <span>{exifLine(block.photo.exif, t.lightbox.film) || '2.39 : 1'}</span>
+      </figcaption>
+    </figure>
+  ) : (
+    <div class="g-row" style={block.fill < 1 ? `--fill:${block.fill.toFixed(3)}` : undefined}>
+      {block.units.map(unit => (
+        <div class={`g-unit u-${unit.kind}${unit.kind === 'P' && mobileP++ % 2 === 1 ? ' alt' : ''}`}>
+          {unit.photos.map(photo => {
+            const i = pos.get(photo.id)!;
+            return (
+              <figure class="g-item" id={photo.id} style={info.get(photo.id)!.style}>
+                <a class="g-link reveal" href={info.get(photo.id)!.hd} data-id={photo.id} data-cursor aria-label={`${t.a11y.open} : ${photo.alt}`} style={`--d:${(i % 4) * 80}ms`}>
+                  <Picture photo={photo} sizes={rowSizes(photo, unit, block)} eager={i < eager} />
+                </a>
+                <figcaption class="g-cap mono" aria-hidden="true">
+                  <span>{pad3(i + 1)} / {pad3(total)}</span>
+                  <span>{multiCat ? categoryOf(photo).label : (photo.caption || photo.place || '')}</span>
+                </figcaption>
+              </figure>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  ))}
+</div>

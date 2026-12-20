@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import Picture from '../components/Picture.astro';
+import Gallery from '../components/Gallery.astro';
+import Lightbox from '../components/Lightbox.astro';
+import CategoryIndex from '../components/CategoryIndex.astro';
+import NeonSequence from '../components/NeonSequence.astro';
+import { Picture as AstroPicture } from 'astro:assets';
+import dorian from '../assets/dorian.jpg';
+import { t } from '../i18n/fr';
+import { fit, emWidth } from '../lib/fit';
+import { site, placeholderCss, topCameras, formatMonth, getAllPhotos } from '../lib/photos';
+import { compose } from '../lib/compose';
+import { WIDE_WIDTHS, ogImage } from '../lib/images';
+import { businessLd, websiteLd } from '../lib/seo';
+
+const hero = site.hero;
+const blocks = compose(site.selection, { target: 3.6 });
+const order = blocks.flatMap(b => (b.type === 'band' ? [b.photo] : b.units.flatMap(u => u.photos)));
+const heroStyle = await placeholderCss(hero);
+const heroYear = formatMonth(hero.exif?.date).split(' ').pop() || '2025';
+const siteUrl = Astro.site!;
+const jsonLd = [websiteLd(siteUrl), businessLd(siteUrl, await ogImage(hero, siteUrl))];
+const pad3 = (n: number) => String(n).padStart(3, '0');
+// Titre : une ligne sur grand écran, deux lignes de même largeur sur mobile.
+const [first, last] = [t.site.name.split(' ')[0], t.site.name.split(' ').slice(1).join(' ')];
+const titleStyle = `--fs:${fit(t.site.name)};--fs-m:${fit(first)};--r2:${(emWidth(first) / emWidth(last)).toFixed(4)}`;
+---
+<Base title={t.home.title} description={t.home.description} path="/" current="home" jsonLd={jsonLd}>
+  <section class="hero" aria-label="Ouverture">
+    <div class="hero-top mono"><span>{t.home.heroTop[0]}</span><span>{t.gallery.plan} {pad3(hero.n ?? 1)} · Série Néon · {heroYear}</span><span>2.39 : 1</span></div>
+    <figure class="hero-frame" style={heroStyle}>
+      <div class="hero-par" data-parallax>
+        <Picture photo={hero} sizes="(max-width: 760px) 300vw, 100vw" widths={WIDE_WIDTHS} fallback={1600} eager priority />
+      </div>
+    </figure>
+    <div class="hero-bot">
+      <div class="fitbox">
+        <h1 class="hero-title disp" style={titleStyle}><span class="w"><span>{first}</span></span> <span class="w"><span>{last}</span></span></h1>
+      </div>
+      <div class="hero-meta mono"><span>{t.site.role} · {t.site.city} — {t.home.heroBottom}</span><span class="cue">{t.home.scroll} <i></i></span></div>
+    </div>
+  </section>
+
+  <section class="sec intro-sec" aria-labelledby="lede">
+    <div class="grid12">
+      <p class="lbl mono">{t.home.selectionLabel}</p>
+      <p class="lede" id="lede">{t.home.lede} <em>{t.home.ledeMute}</em></p>
+    </div>
+    <CategoryIndex />
+  </section>
+
+  <NeonSequence photos={site.neon} />
+
+  <section class="sec" aria-labelledby="sel-title">
+    <div class="grid12 sel-head">
+      <p class="lbl mono">{pad3(order.length)} / {pad3(getAllPhotos().length)}</p>
+      <h2 class="disp" id="sel-title">{t.home.selectionTitle}</h2>
+      <a class="more mono lnk" href="/galerie">{t.home.seeAll} <span class="arr"></span></a>
+    </div>
+  </section>
+  <Gallery blocks={blocks} order={order} eager={0} label={t.home.selectionTitle} />
+
+  <section class="sec" aria-labelledby="about-title">
+    <div class="grid12 credits-sec">
+      <figure class="credits-fig">
+        <a class="g-link reveal" href="/a-propos" tabindex="-1" aria-hidden="true">
+          <AstroPicture src={dorian} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(max-width: 760px) 78vw, 33vw" alt="Portrait de Dorian Cerfontaine" />
+        </a>
+      </figure>
+      <div class="credits">
+        <p class="lbl mono" id="about-title">{t.home.aboutLabel}</p>
+        <dl>
+          <dt class="mono">{t.about.credits.photographer}</dt><dd>{t.site.name}</dd>
+          <dt class="mono">{t.about.credits.based}</dt><dd>{t.site.city}, {t.site.country}</dd>
+          <dt class="mono">{t.about.credits.obsession}</dt><dd>{t.about.credits.obsessionValue}</dd>
+          <dt class="mono">{t.about.credits.gear}</dt><dd>{topCameras(3).join(', ')}</dd>
+        </dl>
+        <p class="bio">{t.about.short}</p>
+        <p style="margin-top:28px"><a class="more mono lnk" href="/a-propos">{t.about.more} <span class="arr"></span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <Lightbox slot="end" photos={[...site.neon, ...order]} />
+</Base>

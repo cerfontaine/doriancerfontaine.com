@@ -1,0 +1,30 @@
+---
+import GalleryPage from '../components/GalleryPage.astro';
+import { getCategories, coverOf } from '../lib/photos';
+import { t } from '../i18n/fr';
+
+export function getStaticPaths() {
+  const cats = getCategories();
+  return cats.map((c, i) => {
+    const next = cats[i + 1];
+    return {
+      params: { categorie: c.slug },
+      props: { slug: c.slug, next: next ? { href: `/${next.slug}`, label: next.label } : { href: '/galerie', label: t.nav.gallery } },
+    };
+  });
+}
+
+const { slug, next } = Astro.props;
+const c = getCategories().find(x => x.slug === slug)!;
+---
+<GalleryPage
+  slug={c.slug}
+  heading={c.label}
+  title={`${c.seoTitle} · ${t.site.name}`}
+  description={c.metaDescription}
+  tagline={c.tagline}
+  intro={c.intro}
+  photos={c.photos}
+  ogPhoto={coverOf(c).id}
+  next={next}
+/>

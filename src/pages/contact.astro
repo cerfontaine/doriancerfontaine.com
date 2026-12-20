@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { t } from '../i18n/fr';
+import { fit } from '../lib/fit';
+import { breadcrumbLd } from '../lib/seo';
+const c = t.contact;
+const siteUrl = Astro.site!;
+---
+<Base title={c.title} description={c.description} path="/contact" current="contact" ogPhoto="portrait-17"
+  jsonLd={[breadcrumbLd(siteUrl, [{ name: t.nav.home, path: '/' }, { name: c.heading, path: '/contact' }])]}>
+  <header class="page-head">
+    <div class="page-meta mono"><span>{c.heading}</span><span>{t.site.role} · {t.site.city}</span><span>{t.footer.question}</span></div>
+    <div class="fitbox"><h1 class="page-title disp" style={`--fs:${fit(c.heading)}`}>{c.heading}</h1></div>
+  </header>
+  <section class="sec" style="padding-top:0" aria-label="Coordonnées">
+    <div class="grid12 contact-grid">
+      <p class="lede">{c.lead} <em>{c.text}</em></p>
+      <div class="rows">
+        <div class="contact-row">
+          <span class="mono">{c.emailLabel}</span>
+          <a class="contact-big" href={`mailto:${t.site.email}`}>{t.site.email}</a>
+          <button class="copy mono" type="button" data-copy={t.site.email} data-copied={c.copied}>{c.copy}</button>
+        </div>
+        <div class="contact-row">
+          <span class="mono">{c.socialLabel}</span>
+          <a class="contact-big" href={t.site.instagram} rel="me noopener" target="_blank">{t.site.instagramHandle}</a>
+          <span class="mono mute">Instagram</span>
+        </div>
+        <div class="contact-row">
+          <span class="mono">{c.whereLabel}</span>
+          <span class="contact-big">{c.whereValue}</span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

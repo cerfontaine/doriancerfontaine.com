@@ -1,0 +1,33 @@
+---
+import { t } from '../i18n/fr';
+import { getCategories } from '../lib/photos';
+interface Props { current: string }
+const { current } = Astro.props;
+const links = [
+  { href: '/galerie', label: t.nav.gallery, key: 'gallery' },
+  { href: '/a-propos', label: t.nav.about, key: 'about' },
+  { href: '/contact', label: t.nav.contact, key: 'contact' },
+];
+const cats = getCategories();
+---
+<header class="hdr mono" data-hdr>
+  <a href="/" class="lnk" aria-current={current === 'home' ? 'page' : undefined}>{t.site.name}</a>
+  <nav aria-label="Navigation principale">
+    {links.map(l => <a class="lnk" href={l.href} aria-current={current === l.key ? 'page' : undefined}>{l.label}</a>)}
+  </nav>
+  <div class="hdr-r">
+    <span class="hdr-loc">{t.site.city} · BE</span>
+    <button class="menu-btn mono" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>{t.a11y.menu}</button>
+  </div>
+</header>
+<div class="menu" id="menu" data-menu>
+  <ul class="menu-links disp">
+    {links.map(l => <li><a href={l.href}><span>{l.label}</span></a></li>)}
+  </ul>
+  <div>
+    <ul class="menu-cats mono">
+      {cats.map(c => <li><a href={`/${c.slug}`}>{c.label} <sup>{c.photos.length}</sup></a></li>)}
+    </ul>
+    <p class="mono mute" style="margin-top:28px">{t.site.email}</p>
+  </div>
+</div>
